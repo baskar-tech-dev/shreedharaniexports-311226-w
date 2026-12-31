@@ -1,0 +1,2 @@
+# Protect uploaded RFQ files and inquiry records from public HTTP access
+Require all denied
