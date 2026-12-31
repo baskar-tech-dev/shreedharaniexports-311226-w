@@ -50,6 +50,11 @@
       <div class="footer-bottom">
         <p>&copy; <?= date('Y') ?> Sree Dharani Exports. All rights reserved.</p>
         <p class="footer-bottom-links">
+          <span>Designed &amp; Developed By <a href="https://futuremindstudio.com" target="_blank" rel="noopener noreferrer">Future Mind Studio</a></span>
+          <span>•</span>
+          <a href="tel:+918056506777">8056506777</a>
+        </p>
+        <p class="footer-bottom-links">
           <a href="contact.php#rfq">Start Inquiry</a>
           <span>•</span>
           <a href="contact.php?type=visit#rfq">Factory Visit</a>
