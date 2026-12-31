@@ -366,7 +366,8 @@
       if (dMachines) dMachines.innerHTML = d.machines.map((m) => `<li>${m}</li>`).join('');
       if (dHighlights) dHighlights.innerHTML = d.highlights.map((h) => `<li>${h}</li>`).join('');
       if (dNote) dNote.textContent = d.note;
-      if (dCta) dCta.href = `contact.php?dept=${encodeURIComponent(d.slug)}#rfq`;
+      const contactPage = window.location.pathname.endsWith('.php') ? 'contact.php' : 'contact.html';
+      if (dCta) dCta.href = `${contactPage}?dept=${encodeURIComponent(d.slug)}#rfq`;
       if (dCounter) dCounter.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${String(depts.length).padStart(2, '0')}`;
       if (dFill) dFill.style.width = `${((currentIdx + 1) / depts.length) * 100}%`;
       document.dispatchEvent(new CustomEvent('md:dept-change', { detail: { index: currentIdx, dept: d, source } }));
@@ -544,6 +545,88 @@
           : 'No files selected.';
       });
     }
+
+    // Apply URL query presets when running as a static page (GitHub Pages)
+    const isStaticMode = rfqForm.dataset.static === 'true';
+    if (isStaticMode) {
+      const params = new URLSearchParams(window.location.search);
+      const presetCategory = params.get('category') || '';
+      const presetDept = params.get('dept') || '';
+      const presetType = params.get('type') || '';
+      const categoryEl = document.getElementById('category');
+      if (categoryEl) {
+        const categoryMap = {
+          mens: "Men's Wear",
+          womens: "Women's Wear",
+          kids: 'Kids Wear',
+          children: "Children's Wear",
+        };
+        if (presetType === 'visit') {
+          categoryEl.value = 'Factory Visit Inquiry';
+        } else if (categoryMap[presetCategory]) {
+          categoryEl.value = categoryMap[presetCategory];
+        }
+      }
+      const customizationEl = document.getElementById('customization');
+      if (customizationEl && presetDept && !customizationEl.value) {
+        customizationEl.value = `Department inquiry: ${presetDept}`;
+      }
+
+      rfqForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validateCurrent()) return;
+
+        const honeypot = rfqForm.querySelector('[name="website_url"]');
+        if (honeypot && honeypot.value.trim() !== '') return;
+
+        const data = new FormData(rfqForm);
+        const now = new Date();
+        const dateStamp = [
+          now.getFullYear(),
+          String(now.getMonth() + 1).padStart(2, '0'),
+          String(now.getDate()).padStart(2, '0'),
+        ].join('');
+        const rand = Math.random().toString(16).slice(2, 6).toUpperCase();
+        const ref = `MDE-${dateStamp}-${rand}`;
+
+        const company = String(data.get('company') || '').trim();
+        const contactName = String(data.get('contact_name') || '').trim();
+        const email = String(data.get('email') || '').trim();
+        const country = String(data.get('country') || '').trim();
+        const category = String(data.get('category') || '').trim();
+        const quantity = String(data.get('quantity') || '').trim();
+        const description = String(data.get('description') || '').trim();
+
+        const subject = encodeURIComponent(`[Sree Dharani Exports RFQ] ${ref} — ${company}`);
+        const body = encodeURIComponent(
+          `Reference: ${ref}\nCompany: ${company}\nContact: ${contactName}\nEmail: ${email}\nCountry: ${country}\nCategory: ${category}\nQuantity: ${quantity}\n\nDescription:\n${description}\n`
+        );
+        const mailtoHref = `mailto:info@shreedharaniexports.com?subject=${subject}&body=${body}`;
+
+        let notice = document.getElementById('rfqStaticNotice');
+        if (!notice) {
+          notice = document.createElement('div');
+          notice.id = 'rfqStaticNotice';
+          notice.className = 'alert-success';
+          rfqForm.parentNode.insertBefore(notice, rfqForm);
+        }
+        notice.innerHTML = '';
+        const heading = document.createElement('h2');
+        heading.className = 'display-md';
+        heading.style.marginBottom = '0.4rem';
+        heading.textContent = `Inquiry Prepared — ${ref}`;
+        const p1 = document.createElement('p');
+        p1.style.margin = '0 0 0.75rem';
+        p1.textContent = 'This site is running on static GitHub Pages, so please send your prepared inquiry directly via email (attach any tech packs in your email client).';
+        const link = document.createElement('a');
+        link.href = mailtoHref;
+        link.className = 'btn btn-orange btn-sm';
+        link.textContent = 'Send Inquiry via Email →';
+        notice.append(heading, p1, link);
+        notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+
     showStep(0);
   }
 })();

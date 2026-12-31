@@ -7,7 +7,7 @@ $page_desc = $page_desc ?? 'Sree Dharani Exports is a knitted garment manufactur
 $active_nav = $active_nav ?? 'home';
 $canonical_path = $canonical_path ?? '';
 $body_class = $body_class ?? ($active_nav === 'home' ? '' : 'has-solid-header');
-$canonical_url = 'https://shreedharaniexports.com/' . ltrim($canonical_path, '/');
+$canonical_url = 'https://shreedharaniexports.bizlinkmini.com/' . ltrim($canonical_path, '/');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -21,7 +21,7 @@ $canonical_url = 'https://shreedharaniexports.com/' . ltrim($canonical_path, '/'
   <meta property="og:description" content="<?= e($page_desc) ?>">
   <meta property="og:type" content="website">
   <meta property="og:url" content="<?= e($canonical_url) ?>">
-  <meta property="og:image" content="https://shreedharaniexports.com/images/banner/home-ban1.jpg">
+  <meta property="og:image" content="https://shreedharaniexports.bizlinkmini.com/assets/images/banner/home-ban1.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#102D46">
 
@@ -36,8 +36,8 @@ $canonical_url = 'https://shreedharaniexports.com/' . ltrim($canonical_path, '/'
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Sree Dharani Exports",
-    "url": "https://shreedharaniexports.com/",
-    "logo": "https://shreedharaniexports.com/images/logo.png",
+    "url": "https://shreedharaniexports.bizlinkmini.com/",
+    "logo": "https://shreedharaniexports.bizlinkmini.com/assets/images/logo.png",
     "description": "Knitted garment manufacturer and exporter based in Tiruppur, Tamil Nadu, India.",
     "email": "<?= e(SITE_EMAIL) ?>",
     "telephone": "<?= e(SITE_PHONE_PRIMARY) ?>",

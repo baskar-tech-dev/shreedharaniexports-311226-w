@@ -12,7 +12,7 @@
     mio.observe(marqueeBand);
   }
 
-  // Ultra-quick non-blocking page transition veil on internal .php links
+  // Ultra-quick non-blocking page transition veil on internal links
   const veil = document.getElementById('pageVeil');
   if (veil && !reduceMotion) {
     document.addEventListener('click', (e) => {
@@ -22,7 +22,7 @@
       if (
         e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ||
         a.target === '_blank' || href.startsWith('#') || href.startsWith('mailto:') ||
-        href.startsWith('tel:') || href.startsWith('http') || !href.includes('.php')
+        href.startsWith('tel:') || href.startsWith('http') || (!href.includes('.php') && !href.includes('.html'))
       ) return;
       e.preventDefault();
       veil.classList.add('is-covering');

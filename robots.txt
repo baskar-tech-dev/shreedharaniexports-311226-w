@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /data/
-Sitemap: https://shreedharaniexports.com/sitemap.xml
+Sitemap: https://shreedharaniexports.bizlinkmini.com/sitemap.xml

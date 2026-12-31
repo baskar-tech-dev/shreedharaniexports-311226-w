@@ -32,7 +32,7 @@ include __DIR__ . '/inc/header.php';
           <?= e(SITE_ADDRESS) ?><br>
           Phone: <?= e(SITE_PHONE_PRIMARY) ?> / <?= e(SITE_PHONE_SECONDARY) ?><br>
           Email: <?= e(SITE_EMAIL) ?><br>
-          Website: https://shreedharaniexports.com/
+          Website: https://shreedharaniexports.bizlinkmini.com/
         </p>
       </div>
       <div class="dept-meta-box">
